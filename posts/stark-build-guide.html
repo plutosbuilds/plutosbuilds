@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pluto's Builds</title>
+    <meta name="description" content="Free Web tutorials">
+    <meta name="keywords" content="HTML, CSS, JavaScript">
+    <meta name="author" content="John Doe">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    
+</head>
+<body>
+    <div id="body-container">
+       <div id="pluto-side"><img src="https://res.cloudinary.com/yvbyphkb/image/upload/v1795647475/square_pluto_instalogo_1.png"></div>
+        <div id="shift">
+            <div id="container">
+                <header id="header"></header>
+
+                <nav id="navbar">
+                    <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">&#9776; menu</button>
+                    <ul id="nav-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div id="flex">
+                    <aside id="leftSidebar">
+                        <h2>changelog</h2>
+                        <div class="box">
+                            <p>This website is a work in progress!</p>
+                            <ul>
+                                <li>12/21/26 Website Published</li>
+                                <li>11/25/26 Website Created</li>
+                            </ul>
+                        </div>
+                        <h3>Recent Posts</h3>
+                        <a href="stark-build-guide.html">12/21/26__Stark - The Bare-Bones Writing Device</a>
+                    </aside>
+
+                    <main>
+                        <div class="scrollable-div">
+                            <article class="blog-post">
+                                <figure class="blog-img img-full">
+                                    <img src="https://res.cloudinary.com/yvbyphkb/image/upload/v1797913625/View_recent_photos_2.png" alt="stark build photo">
+                                </figure>
+                                <h1>Stark. A screen and a soul.</h1>
+                                <p class="post-subtitle">Aka the bare bones writerdeck.</p>
+
+                                <p>This was the very first cyberdeck I built, at the beginning of this year. I used this device as a writerdeck until the summer of 2026, after which I repurposed the screen for my second build. The build is really simple, involving just an LCD screen, a Raspberry Pi Zero 2 W, and a Bluetooth keyboard at the minimum.</p>
+
+                                <p>For anyone learning electronics for the first time, I recommend starting with this simple, no-solder build to understand some of the basics of pins and connectivity.</p>
+
+                                <p>Before we start off, I do want to mention that this is a cyberdeck build, not a writerdeck build. The Raspberry Pi Zero 2 W is a full-fledged Linux computer with 512 MB of RAM, but it is useful as a writerdeck and for running Python scripts for custom encryption of your files.</p>
+
+                                <h2>Components</h2>
+                                <div class="component">
+                                    <div class="component-img-wrap">
+                                        <img class="component-img" src="https://res.cloudinary.com/yvbyphkb/image/upload/v1797816587/IMG_7923.jpg" alt="Raspberry Pi Zero 2 W">
+                                    </div>
+                                    <div class="component-info">
+                                        <h3>Raspberry Pi Zero 2 W (with headers)</h3>
+                                        <div class="component-cell"><span class="cell-label">What</span> A Linux computer with 512 MB of RAM and a quad-core CPU</div>
+                                        <div class="component-cell"><span class="cell-label">Why</span> Faster processing at its price point compared to other variants (useful for running encryption scripts).</div>
+                                        <div class="component-cell"><span class="cell-label">Alternatives</span> Same wiring, since they all share the same 40-pin header: Raspberry Pi 3A+, Raspberry Pi Zero W, Raspberry Pi Zero WH (the Zero W and WH are slower, single-core boards)</div>
+                                    </div>
+                                </div>
+
+                                <div class="component">
+                                    <div class="component-img-wrap">
+                                        <img class="component-img" src="https://res.cloudinary.com/yvbyphkb/image/upload/v1797914583/IMG_7933_2.jpg" alt="Logitech K380 Keyboard">
+                                    </div>
+                                    <div class="component-info">
+                                        <h3>Logitech K380 Keyboard</h3>
+                                        <div class="component-cell"><span class="cell-label">Why</span> Just a Bluetooth keyboard I had at home.</div>
+                                        <div class="component-cell"><span class="cell-label">Alternatives</span> Any Bluetooth keyboard (a wired keyboard works too, with a separate USB-A to micro USB adapter to match the Zero 2 W's port)</div>
+                                    </div>
+                                </div>
+                                <div class="component">
+                                    <div class="component-img-wrap">
+                                        <img class="component-img" src="https://res.cloudinary.com/yvbyphkb/image/upload/v1797816587/IMG_7924.jpg" alt="Female-to-female Dupont cables">
+                                    </div>
+                                    <div class="component-info">
+                                        <h3>(insert brand name) 10cm Female-to-Female Dupont Cables</h3>
+                                        <div class="component-cell"><span class="cell-label">Why</span> This is a no-solder build, so having female Dupont heads on both ends lets you directly connect the Pi to the LCD screen, and 10cm is short enough to keep the build compact.</div>
+                                        <div class="component-cell"><span class="cell-label">Alternatives</span> 20cm female-to-female Dupont cables if you want more room to position the screen, or any jumper wire kit that includes female-to-female wires</div>
+                                    </div>
+                                </div>
+                                <div class="component">
+                                    <div class="component-img-wrap">
+                                        <img class="component-img" src="https://res.cloudinary.com/yvbyphkb/image/upload/v1797816587/IMG_7925.jpg" alt="2.8 inch ILI9341 SPI TFT display">
+                                    </div>
+                                    <div class="component-info">
+                                        <h3>DIANN 2.8" ILI9341 SPI TFT LCD Display Touch Panel</h3>
+                                        <div class="component-cell"><span class="cell-label">Why</span> A cheap TFT that does the job, with added touch pins in case you want to repurpose this build in the future.</div>
+                                        <div class="component-cell"><span class="cell-label">Alternatives</span> Any TFT LCD with an ILI9341 display driver</div>
+                                        <div class="component-cell"><span class="cell-label">Notes</span> There are many options for which screen to use, such as HDMI, DSI, DPI, e-paper, etc. However, SPI TFTs are cheaper. You could also use a TFT with a different display driver, such as the ST7796S, but this guide is specific to the ILI9341.</div>
+                                    </div>
+                                </div>
+                                <div class="component">
+                                    <div class="component-img-wrap">
+                                        <img class="component-img" src="https://res.cloudinary.com/yvbyphkb/image/upload/v1797816587/IMG_7926.jpg" alt="microSD card">
+                                    </div>
+                                    <div class="component-info">
+                                        <h3>microSD card</h3>
+                                        <div class="component-cell"><span class="cell-label">Why</span> The Raspberry Pi's OS boots from the microSD card.</div>
+                                        <div class="component-cell"><span class="cell-label">Alternatives</span> Any microSD card with at least 8GB for the Lite OS. Reputable brands such as SanDisk and Lexar reduce the risk of corruption and data loss.</div>
+                                    </div>
+                                </div>
+                                <div class="component">
+                                    <div class="component-img-wrap">
+                                        <img class="component-img" src="https://res.cloudinary.com/yvbyphkb/image/upload/v1797816587/IMG_7927.jpg" alt="Micro USB power supply">
+                                    </div>
+                                    <div class="component-info">
+                                        <h3>Micro USB power supply (5V, 2.5A)</h3>
+                                        <div class="component-cell"><span class="cell-label">Why</span> The Zero 2 W is powered through its micro USB port labeled PWR IN. The official Raspberry Pi micro USB power supply (5.1V, 2.5A) is the safest choice.</div>
+                                        <div class="component-cell"><span class="cell-label">Alternatives</span> A phone charger or power bank that can supply at least 2A. Weak power supplies can cause random freezes and crashes.</div>
+                                    </div>
+                                </div>
+                                <p>You'll also need a computer with a microSD card reader to install the OS.</p>
+                                <h2>Installing the OS</h2>
+                                <p>Since this is a Linux computer, we will be installing Raspberry Pi OS Lite (32-bit), which is based on Debian Bullseye, onto our microSD card as the operating system. Bullseye is no longer listed in Raspberry Pi Imager, so first download it from the <a href="https://downloads.raspberrypi.com/raspios_oldstable_lite_armhf/images/">Raspberry Pi OS archive</a>, choosing the newest image with "bullseye" and "lite" in its file name. Then install Raspberry Pi Imager on your computer, choose Raspberry Pi Zero 2 W as your device, select Use custom as the OS, and pick the file you downloaded.</p>
+                                <p>When configuring the install in Raspberry Pi Imager, remember to set it up for headless use (no monitor) using the OS customisation settings: choose a hostname (for example, stark), create a username and password, and follow the steps to configure Wi-Fi. Then, under Services, turn on SSH. This lets you log into the Raspberry Pi from your computer over Wi-Fi when you SSH in later to install the screen driver and connect the Bluetooth keyboard.</p>
+                                <h3>A little about Debian Bullseye</h3>
+                                <p>Debian Bullseye is a version of Debian (Debian 11), one of the oldest and most stable Linux distributions, released in August 2021. Raspberry Pi OS is Debian with extra Raspberry Pi software and settings added on top.</p>
+                                <h3>Why Bullseye (an older OS) over Trixie and Bookworm (the newer OS versions)</h3>
+                                <p>From personal experience, I wasn't able to connect both my ILI9341 TFT screen and my Bluetooth keyboard on Trixie or Bookworm, due to a package conflict. The fbcp-ili9341 screen driver I used needs the Raspberry Pi library packages, and those packages share some of the same package dependencies as the Bluetooth packages, so they collide with each other. Installing the Raspberry Pi library packages removed Bluetooth altogether, so I couldn't connect my keyboard. I tried installing alternative packages, but none solved the conflict. I had to downgrade the OS to Bullseye, and on Bullseye I have had no conflicts or troubles.</p>
+                                <p>Driver GitHub: <a href="https://github.com/juj/fbcp-ili9341">github.com/juj/fbcp-ili9341</a></p>
+                                <p>The downside is that Bullseye is an old OS: Debian stopped providing security updates for it on August 31, 2026. For a writerdeck that's mostly used offline, this is a reasonable trade-off, but it's a good idea to turn Wi-Fi off when you don't need it and to keep your files encrypted.</p>
+                                <p>Once your OS is installed onto the microSD card, insert the card into the Raspberry Pi and power it on. The first boot takes a few minutes (up to about 5) while the Pi sets itself up, which is indicated by the flickering green light settling into a steady light. After that, you can unplug the Pi so that you can wire the screen with the power off.</p>
+                                <figure class="blog-img img-65">
+                                    <img src="https://res.cloudinary.com/yvbyphkb/image/upload/v1797915038/IMG_7196.jpg" alt="stark build wiring">
+                                </figure>
+                                <h2>Wiring</h2>
+                                <p>Below is a table matching up the Pi's pins to the screen's pins. Triple-check the wiring before you connect the power to avoid any shorts.</p>
+                                <div class="table-wrap">
+                                    <table class="wiring-table">
+                                        <thead>
+                                            <tr>
+                                                <th>TFT pin</th>
+                                                <th>Pi pin</th>
+                                                <th>GPIO</th>
+                                                <th>What it does</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>VCC</td>
+                                                <td>1</td>
+                                                <td>3.3V</td>
+                                                <td>Powers the board. The onboard regulator means it can take 3.3V or 5V</td>
+                                            </tr>
+                                            <tr>
+                                                <td>GND</td>
+                                                <td>6</td>
+                                                <td>GND</td>
+                                                <td>Common ground. Every signal is measured against it</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CS</td>
+                                                <td>24</td>
+                                                <td>GPIO8 (CE0)</td>
+                                                <td>Chip select. Pulled low, it tells the display "I'm talking to you" on the shared SPI bus</td>
+                                            </tr>
+                                            <tr>
+                                                <td>RESET</td>
+                                                <td>22</td>
+                                                <td>GPIO25</td>
+                                                <td>Hardware reset. A low pulse restarts the ILI9341 so the driver can initialize it cleanly</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DC</td>
+                                                <td>18</td>
+                                                <td>GPIO24</td>
+                                                <td>Data/Command. Low means the incoming bytes are a command, high means they're pixel data</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SDI (MOSI)</td>
+                                                <td>19</td>
+                                                <td>GPIO10</td>
+                                                <td>Serial data in. Carries commands and pixels from the Pi to the display</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SCK</td>
+                                                <td>23</td>
+                                                <td>GPIO11</td>
+                                                <td>SPI clock. Each pulse tells the display to read the next bit</td>
+                                            </tr>
+                                            <tr>
+                                                <td>LED</td>
+                                                <td>12</td>
+                                                <td>GPIO18 (or 3.3V on pin 17)</td>
+                                                <td>Backlight. On a GPIO, software can switch it on and off; on 3.3V it's always on</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SDO (MISO)</td>
+                                                <td>21</td>
+                                                <td>GPIO9 (optional)</td>
+                                                <td>Serial data out. Carries data back from the display; the driver never uses it</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>Leave the five touch pins (T_CLK, T_CS, T_DIN, T_DO, T_IRQ) unconnected.</p>
+                                <p>Once each wire has been carefully connected, boot the Raspberry Pi up again. If you wired LED to 3.3V (pin 17), there should be a stable white backlight, which means your display is getting power. If you wired LED to GPIO18, the screen will stay dark until the driver is running, which is normal. Either way, a white screen only tells you that the power is connected. You'll know all the wires are right once text shows up on the screen. The next step is to install the right driver to show your image on the screen.</p>
+                                <h2>The Software</h2>
+                                <h3>SSHing in</h3>
+                                <p>Open Terminal on macOS or PowerShell on Windows (Windows 10 and 11 have SSH built in).</p>
+                                <p>Ping your Pi to check that it's connected to your Wi-Fi:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>ping stark.local</code></pre>
+                                </div>
+                                <p>(Replace stark with the hostname you chose in the Imager. Press Ctrl+C to stop pinging.)</p>
+                                <p>Connect:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>ssh yourusername@stark.local</code></pre>
+                                </div>
+                                <p>Type yes if it asks whether you trust this device, then enter the password you set in the Imager. Nothing shows up while you type the password, which is normal.</p>
+                                <p>Once you're in, update everything first:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo reboot</code></pre>
+                                </div>
+                                <p>Then SSH back in once it has rebooted.</p>
+
+                                <h3>Setting up the screen</h3>
+                                <p>fbcp-ili9341 works by copying the Pi's HDMI output onto the TFT, so first we tell the Pi to make a 320x240 HDMI screen, even with no monitor plugged in. Open the boot config file:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>sudo nano /boot/config.txt</code></pre>
+                                </div>
+                                <p>Make these changes:</p>
+                                <ul>
+                                    <li>If there is a line <code>dtparam=spi=on</code>, delete it or put a # in front of it (fbcp-ili9341 controls the SPI pins itself).</li>
+                                    <li>Put a # in front of the line <code>dtoverlay=vc4-kms-v3d</code>, so the Pi uses the older display system that fbcp-ili9341 needs.</li>
+                                    <li>Add these lines at the very bottom:</li>
+                                </ul>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>hdmi_force_hotplug=1
+hdmi_group=2
+hdmi_mode=87
+hdmi_cvt=320 240 60 1 0 0 0</code></pre>
+                                </div>
+                                <p>Save with Ctrl+O, press Enter, then exit with Ctrl+X.</p>
+
+                                <p>Next, install the tools and libraries needed to build the driver, then download and build it:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>sudo apt install -y cmake git libraspberrypi-dev
+git clone https://github.com/juj/fbcp-ili9341.git
+cd fbcp-ili9341
+mkdir build
+cd build
+cmake -DILI9341=ON -DGPIO_TFT_DATA_CONTROL=24 -DGPIO_TFT_RESET_PIN=25 -DGPIO_TFT_BACKLIGHT=18 -DSPI_BUS_CLOCK_DIVISOR=30 -DSTATISTICS=0 ..
+make -j</code></pre>
+                                </div>
+                                <p>The cmake line tells the driver which screen you have and which pins you used: DC on GPIO24, RESET on GPIO25 and the backlight on GPIO18. <code>SPI_BUS_CLOCK_DIVISOR=30</code> is a slow but safe speed. Once everything works, you can try lowering it (for example to 10, then 6) for a faster screen. If the screen shows garbage, raise it again.</p>
+
+                                <p>Reboot, SSH back in, and test the driver:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>sudo reboot
+sudo ~/fbcp-ili9341/build/fbcp-ili9341</code></pre>
+                                </div>
+                                <p>The login prompt should now show up on your TFT. Press Ctrl+C to stop the test.</p>
+
+                                <p>To start the driver automatically every time the Pi boots, open:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>sudo nano /etc/rc.local</code></pre>
+                                </div>
+                                <p>Add this line just above the line that says <code>exit 0</code> (replace yourusername with your username):</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>/home/yourusername/fbcp-ili9341/build/fbcp-ili9341 &amp;</code></pre>
+                                </div>
+                                <p>Save, exit, and reboot:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>sudo reboot</code></pre>
+                                </div>
+
+                                <h3>Setting up your keyboard</h3>
+                                <p>Put the K380 in pairing mode: turn it on, then press and hold one of the Easy-Switch keys (F1, F2 or F3) for 3 seconds, until its light blinks quickly.</p>
+                                <p>Over SSH, open the Bluetooth tool:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>bluetoothctl</code></pre>
+                                </div>
+                                <p>Then type these one at a time:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>power on
+agent on
+default-agent
+scan on</code></pre>
+                                </div>
+                                <p>Wait until your keyboard shows up in the list with an address like XX:XX:XX:XX:XX:XX, then type (using your keyboard's address):</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>pair XX:XX:XX:XX:XX:XX</code></pre>
+                                </div>
+                                <p>If it shows a PIN, type that PIN on the K380 and press Enter. Then:</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" type="button">copy</button>
+                                    <pre><code>trust XX:XX:XX:XX:XX:XX
+connect XX:XX:XX:XX:XX:XX
+scan off
+exit</code></pre>
+                                </div>
+                                <p>Trusting the keyboard makes it reconnect automatically every time the Pi boots. You can now log in on the screen itself with your username and password, using the keyboard.</p>
+
+                                <p>You should now have a fully working, standalone Linux cyberdeck. To use it as a writerdeck, check out this post [insert link] to learn some of the basics of the Linux command line, like creating folders and writing txt files. Happy writing!</p>
+
+                                <p class="sign-off">Signing off,<br>Pluto</p>
+                                <img src="https://res.cloudinary.com/yvbyphkb/image/upload/v1795824462/Untitled_51.png" class=sign-off-img>
+                            </article>
+                        </div>
+                    </main>
+                </div>
+
+                <footer id="footer">
+                    <div id="socials">
+                        <a href="https://www.instagram.com/plutosbuilds/" target="_blank" rel="noopener">
+                            <img src="https://cdn.simpleicons.org/instagram/a49cba" alt="Instagram">
+                        </a>
+                        <a href="https://www.youtube.com/@plutosbuilds" target="_blank" rel="noopener">
+                            <img src="https://cdn.simpleicons.org/youtube/a49cba" alt="YouTube">
+                        </a>
+                    </div>
+                    <div id="legal">
+                        <h4><a href=/legal/terms-of-use>Terms of Use </a></h4>
+                        <h4>&emsp;&emsp;&emsp;&emsp;</h4>
+                        <h4><a href=/legal/privacy-policy>Privacy Policy </a></h4>
+                    </div>
+                    <h4> Copyright © 2026 Pluto's Builds </h4>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const code = btn.parentElement.querySelector('code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = 'copied!';
+                setTimeout(() => { btn.textContent = 'copy'; }, 1500);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
