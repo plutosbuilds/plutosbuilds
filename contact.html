@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pluto's Builds</title>
+    <meta name="description" content="Contact page of Pluto's Builds">
+    <meta name="keywords" content="writerdeck, cyberdeck, raspberry pi, esp32, raspberry pi pico, writing, journal, digital">
+    <meta name="author" content="pluto">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/yvbyphkb/image/upload/v1795824462/Untitled_51.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="/script.js" defer></script>
+    
+</head>
+<body>
+    <div id="body-container">
+       <div id="pluto-side"><img src="https://res.cloudinary.com/yvbyphkb/image/upload/v1795647475/square_pluto_instalogo_1.png"></div>
+        <div id="shift">
+            <div id="container">
+                <header id="header"></header>
+
+                <nav id="navbar">
+                    <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">&#9776; menu</button>
+                    <ul id="nav-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div id="flex">
+                    <aside id="leftSidebar">
+                        <h2>changelog</h2>
+                        <div class="box">
+                            <p>This website is a work in progress!</p>
+                            <ul>
+                                <li>12/21/26 Website Published</li>
+                                <li>11/25/26 Website Created</li>
+                            </ul>
+                        </div>
+                        <h3>Recent Posts</h3>
+                        <a href="/posts/stark-build-guide">12/21/26_Stark - The Bare-Bones Writing Device</a>
+                    </aside>
+
+                    <main>
+                        <h1> Contact</h1>
+                        <p> For collaborations/sponsorships/questions/bug reports, please email plutosbuilds@gmail.com. </p>
+                    </main>
+                </div>
+
+                <footer id="footer">
+                    <div id="socials">
+                        <a href="https://www.instagram.com/plutosbuilds/" target="_blank" rel="noopener">
+                            <img src="https://cdn.simpleicons.org/instagram/a49cba" alt="Instagram">
+                        </a>
+                        <a href="https://www.youtube.com/@plutosbuilds" target="_blank" rel="noopener">
+                            <img src="https://cdn.simpleicons.org/youtube/a49cba" alt="YouTube">
+                        </a>
+                    </div>
+                    <div id="legal">
+                        <h4><a href=/legal/terms-of-use>Terms of Use </a></h4>
+                        <h4>&emsp;&emsp;&emsp;&emsp;</h4>
+                        <h4><a href=/legal/privacy-policy>Privacy Policy </a></h4>
+                    </div>
+                    <h4> Copyright © 2026 Pluto's Builds </h4>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const code = btn.parentElement.querySelector('code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = 'copied!';
+                setTimeout(() => { btn.textContent = 'copy'; }, 1500);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
